@@ -25,7 +25,28 @@ export function formatNumber(value: number): string {
   return numberFormat.format(value);
 }
 
-export type StageTone = "open" | "soon" | "closed" | "info" | "done";
+export type StageTone = "open" | "soon" | "closed" | "info" | "done" | "danger";
+
+export function submissionStatus(status: string): Stage {
+  switch (status) {
+    case "draft":
+      return { label: "Черновик", tone: "closed" };
+    case "submitted":
+      return { label: "На проверке", tone: "info" };
+    case "accepted":
+      return { label: "Принята", tone: "open" };
+    case "rejected":
+      return { label: "Отклонена", tone: "danger" };
+    default:
+      return { label: status, tone: "closed" };
+  }
+}
+
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} Б`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} КБ`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
+}
 export type Stage = { label: string; tone: StageTone };
 
 /** Человеческий статус конкурса. Date.now() держим здесь, а не в компонентах. */

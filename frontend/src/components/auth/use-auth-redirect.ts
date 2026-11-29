@@ -16,6 +16,15 @@ export function useRedirectIfAuthenticated(): void {
   }, [status, user, router]);
 }
 
+/** Для закрытых страниц: гостя отправляем на вход. */
+export function useRequireAuth(): void {
+  const { status } = useAuth();
+  const router = useRouter();
+  useEffect(() => {
+    if (status === "anonymous") router.replace("/login");
+  }, [status, router]);
+}
+
 /** Для страницы онбординга: гость идёт на вход, прошедший онбординг идёт на главную. */
 export function useOnboardingGuard(): void {
   const { user, status } = useAuth();

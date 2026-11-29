@@ -11,6 +11,7 @@ export const TONES: Record<StageTone, string> = {
   closed: "bg-white/10 text-muted",
   info: "bg-info/15 text-info",
   done: "bg-white/10 text-muted",
+  danger: "bg-danger/15 text-danger",
 };
 
 export function ContestCard({ contest }: { contest: ContestSummary }) {

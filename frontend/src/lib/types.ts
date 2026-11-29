@@ -35,6 +35,42 @@ export type ContestSummary = {
   currency: string;
 };
 
+export type SubmissionStatus = "draft" | "submitted" | "accepted" | "rejected";
+
+export type Submission = {
+  id: number;
+  contest: string;
+  contest_title: string;
+  contest_deadline: string;
+  title: string;
+  description: string;
+  link: string;
+  status: SubmissionStatus;
+  moderation_comment: string;
+  can_edit: boolean;
+  submitted_at: string | null;
+  created_at: string;
+  updated_at: string;
+  has_file: boolean;
+  file_name: string;
+  file_type: string;
+  file_size: number;
+};
+
+export type SubmissionResult =
+  | { rated: false }
+  | {
+      rated: true;
+      contest: { slug: string; title: string };
+      score: string;
+      points: number;
+      place: number;
+      participants: number;
+      prize: string | null;
+      criteria: { title: string; max_score: number; average: string | null }[];
+      comments: string[];
+    };
+
 export type Prize = { place: number; amount: string; description: string };
 export type Criterion = { id: number; title: string; max_score: number; weight: string };
 
