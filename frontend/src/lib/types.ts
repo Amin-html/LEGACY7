@@ -115,6 +115,29 @@ export type JuryDetail = {
   file_size: number;
 };
 
+export type ManageStatus = "draft" | "published" | "judging" | "finished" | "archived";
+
+export type ManageContest = {
+  id: number;
+  slug: string;
+  title: string;
+  description: string;
+  rules: string;
+  category: number;
+  category_name: string;
+  status: ManageStatus;
+  is_open: boolean;
+  starts_at: string;
+  deadline: string;
+  currency: string;
+  public_submissions: boolean;
+  prizes: Prize[];
+  criteria: Criterion[];
+  cover: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Prize = { place: number; amount: string; description: string };
 export type Criterion = { id: number; title: string; max_score: number; weight: string };
 

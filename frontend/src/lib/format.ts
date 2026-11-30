@@ -42,6 +42,38 @@ export function submissionStatus(status: string): Stage {
   }
 }
 
+export function manageStatus(status: string): Stage {
+  switch (status) {
+    case "draft":
+      return { label: "Черновик", tone: "closed" };
+    case "published":
+      return { label: "Опубликован", tone: "open" };
+    case "judging":
+      return { label: "Идёт оценивание", tone: "info" };
+    case "finished":
+      return { label: "Завершён", tone: "done" };
+    case "archived":
+      return { label: "В архиве", tone: "closed" };
+    default:
+      return { label: status, tone: "closed" };
+  }
+}
+
+/** ISO-время в значение для <input type="datetime-local"> (в часовом поясе пользователя). */
+export function toLocalInput(iso: string): string {
+  const date = new Date(iso);
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+export function isValidLocalInput(value: string): boolean {
+  return value !== "" && !Number.isNaN(new Date(value).getTime());
+}
+
+export function fromLocalInput(value: string): string {
+  return new Date(value).toISOString();
+}
+
 export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} Б`;
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} КБ`;

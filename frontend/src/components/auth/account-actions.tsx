@@ -36,6 +36,15 @@ export function AccountActions({ layout, onNavigate }: AccountActionsProps) {
             Жюри
           </Link>
         )}
+        {(user.role === "organizer" || user.role === "admin") && (
+          <Link
+            href="/manage"
+            onClick={onNavigate}
+            className="text-sm font-medium text-snow/80 transition hover:text-gold"
+          >
+            Мои конкурсы
+          </Link>
+        )}
         <span className="truncate text-sm text-muted">{user.username}</span>
         <Button
           variant="secondary"
