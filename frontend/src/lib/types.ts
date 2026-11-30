@@ -35,6 +35,86 @@ export type ContestSummary = {
   currency: string;
 };
 
+export type SubmissionStatus = "draft" | "submitted" | "accepted" | "rejected";
+
+export type Submission = {
+  id: number;
+  contest: string;
+  contest_title: string;
+  contest_deadline: string;
+  title: string;
+  description: string;
+  link: string;
+  status: SubmissionStatus;
+  moderation_comment: string;
+  can_edit: boolean;
+  submitted_at: string | null;
+  created_at: string;
+  updated_at: string;
+  has_file: boolean;
+  file_name: string;
+  file_type: string;
+  file_size: number;
+};
+
+export type SubmissionResult =
+  | { rated: false }
+  | {
+      rated: true;
+      contest: { slug: string; title: string };
+      score: string;
+      points: number;
+      place: number;
+      participants: number;
+      prize: string | null;
+      criteria: { title: string; max_score: number; average: string | null }[];
+      comments: string[];
+    };
+
+export type JuryStatus = "none" | "draft" | "final";
+
+export type JuryContest = {
+  id: number;
+  slug: string;
+  title: string;
+  deadline: string;
+  total: number;
+  evaluated: number;
+  drafts: number;
+};
+
+export type JuryItem = {
+  id: number;
+  contest: number;
+  contest_title: string;
+  title: string;
+  my_status: JuryStatus;
+};
+
+export type JuryEvaluation = {
+  status: "draft" | "final";
+  comment: string;
+  total: string | null;
+  finalized_at: string | null;
+  scores: { criterion: number; score: number }[];
+};
+
+export type JuryDetail = {
+  id: number;
+  contest: number;
+  contest_title: string;
+  title: string;
+  description: string;
+  link: string;
+  my_status: JuryStatus;
+  criteria: Criterion[];
+  my_evaluation: JuryEvaluation | null;
+  has_file: boolean;
+  file_name: string;
+  file_type: string;
+  file_size: number;
+};
+
 export type Prize = { place: number; amount: string; description: string };
 export type Criterion = { id: number; title: string; max_score: number; weight: string };
 

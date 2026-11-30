@@ -18,6 +18,24 @@ export function AccountActions({ layout, onNavigate }: AccountActionsProps) {
   if (user) {
     return (
       <div className={mobile ? "mt-2 flex items-center justify-between gap-3" : "flex items-center gap-3"}>
+        {(user.role === "participant" || user.role === "admin") && (
+          <Link
+            href="/me/submissions"
+            onClick={onNavigate}
+            className="text-sm font-medium text-snow/80 transition hover:text-gold"
+          >
+            Мои работы
+          </Link>
+        )}
+        {(user.role === "jury" || user.role === "admin") && (
+          <Link
+            href="/jury"
+            onClick={onNavigate}
+            className="text-sm font-medium text-snow/80 transition hover:text-gold"
+          >
+            Жюри
+          </Link>
+        )}
         <span className="truncate text-sm text-muted">{user.username}</span>
         <Button
           variant="secondary"
