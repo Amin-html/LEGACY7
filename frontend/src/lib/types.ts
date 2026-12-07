@@ -138,6 +138,23 @@ export type ManageContest = {
   updated_at: string;
 };
 
+export type JuryMember = { judge_id: number; username: string };
+
+export type ManageSubmission = {
+  id: number;
+  author: { id: number; username: string };
+  title: string;
+  description: string;
+  link: string;
+  status: SubmissionStatus;
+  moderation_comment: string;
+  submitted_at: string | null;
+  has_file: boolean;
+  file_name: string;
+  file_type: string;
+  file_size: number;
+};
+
 export type Prize = { place: number; amount: string; description: string };
 export type Criterion = { id: number; title: string; max_score: number; weight: string };
 

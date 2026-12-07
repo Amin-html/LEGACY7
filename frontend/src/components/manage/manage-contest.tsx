@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useRef, useState, type ChangeEvent } from "react";
 
 import { ContestForm } from "@/components/manage/contest-form";
+import { JuryPanel } from "@/components/manage/jury-panel";
+import { SubmissionsPanel } from "@/components/manage/submissions-panel";
 import { ManageBadge, OrganizerOnlyNotice, useOrganizerAccess } from "@/components/manage/manage-common";
 import { NotFoundNotice, PageSkeleton } from "@/components/submissions/page-states";
 import { Button } from "@/components/ui/button";
@@ -68,6 +70,13 @@ function ManageContestView({ initial, categories }: { initial: ManageContest; ca
 
       <div className="mt-8 space-y-6">
         <StagePanel contest={contest} onChange={setContest} />
+        <JuryPanel contestId={contest.id} locked={contest.status === "finished" || contest.status === "archived"} />
+        {contest.status !== "draft" && (
+          <SubmissionsPanel
+            contestId={contest.id}
+            locked={contest.status === "finished" || contest.status === "archived"}
+          />
+        )}
         {(contest.status === "draft" || contest.status === "published" || contest.status === "judging") && (
           <CoverCard contest={contest} onChange={setContest} />
         )}
