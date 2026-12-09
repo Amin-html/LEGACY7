@@ -4,14 +4,16 @@ import Link from "next/link";
 
 import { useAuth } from "@/components/auth/auth-provider";
 import { Button, buttonStyles } from "@/components/ui/button";
+import { useHydrated } from "@/lib/use-hydrated";
 
 type AccountActionsProps = { layout: "desktop" | "mobile"; onNavigate?: () => void };
 
 export function AccountActions({ layout, onNavigate }: AccountActionsProps) {
   const { user, status, logout } = useAuth();
   const mobile = layout === "mobile";
+  const hydrated = useHydrated();
 
-  if (status === "loading") {
+  if (!hydrated || status === "loading") {
     return <div aria-hidden="true" className={mobile ? "mt-2 h-11" : "h-9 w-40"} />;
   }
 
@@ -34,6 +36,15 @@ export function AccountActions({ layout, onNavigate }: AccountActionsProps) {
             className="text-sm font-medium text-snow/80 transition hover:text-gold"
           >
             Жюри
+          </Link>
+        )}
+        {(user.role === "organizer" || user.role === "admin") && (
+          <Link
+            href="/manage"
+            onClick={onNavigate}
+            className="text-sm font-medium text-snow/80 transition hover:text-gold"
+          >
+            Мои конкурсы
           </Link>
         )}
         <span className="truncate text-sm text-muted">{user.username}</span>
