@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { useAuth } from "@/components/auth/auth-provider";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { Button, buttonStyles } from "@/components/ui/button";
 import { useHydrated } from "@/lib/use-hydrated";
 
@@ -47,6 +48,7 @@ export function AccountActions({ layout, onNavigate }: AccountActionsProps) {
             Мои конкурсы
           </Link>
         )}
+        <NotificationBell layout={layout} onNavigate={onNavigate} />
         <span className="truncate text-sm text-muted">{user.username}</span>
         <Button
           variant="secondary"
