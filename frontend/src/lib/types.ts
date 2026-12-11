@@ -155,6 +155,21 @@ export type ManageSubmission = {
   file_size: number;
 };
 
+export type AppNotification = {
+  id: number;
+  kind:
+    | "submission_accepted"
+    | "submission_rejected"
+    | "jury_assigned"
+    | "judging_started"
+    | "results_published";
+  title: string;
+  text: string;
+  data: { contest_slug?: string; submission_id?: number };
+  is_read: boolean;
+  created_at: string;
+};
+
 export type Prize = { place: number; amount: string; description: string };
 export type Criterion = { id: number; title: string; max_score: number; weight: string };
 

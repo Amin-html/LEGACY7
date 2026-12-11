@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
-  /* config options here */
+  allowedDevOrigins: ["192.168.112.1"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
